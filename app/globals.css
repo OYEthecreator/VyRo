@@ -7846,3 +7846,41 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
     bottom: max(16px, env(safe-area-inset-bottom));
   }
 }
+/* Center the page without clipping anything */
+.vyro-home {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+/* Keep decorative glows inside the screen instead of hanging off the right */
+.vyro-home::before {
+  right: 0;
+  width: min(420px, 100%);
+}
+
+.vyro-hero-visual {
+  right: 0;
+}
+
+/* Let flex/grid children shrink so strips can't widen the page */
+.vyro-header,
+.vyro-section,
+.vyro-hero,
+.vyro-hero-copy,
+.vyro-search-row {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* The scrolling strips scroll inside their own box */
+.vyro-action-cards,
+.vyro-discover-cards,
+.vyro-discover-tabs {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}

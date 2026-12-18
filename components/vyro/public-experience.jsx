@@ -179,43 +179,50 @@ export function PublicExperience({ onComplete, onToast }) {
   }
 
   if (screen === "landing") {
-    return (
-      <main className="public-shell public-landing">
-        <header className="public-topbar">
-        </header>
-        <section className="landing-center">
-          <span className="landing-orbit" aria-hidden="true">
-            <span />
-            <span />
-            <span />
-          </span>
-          <p className="landing-overline">EVERY CITY. A WORLD OF ITS OWN.</p>  
-           <h1>
-             <span>Vy</span><span className="logo-verse">Ro</span>
-             <span className="title-period">.</span>
-          </h1>
-          <p>
-            Whatever you need.
-            <br className="mobile-only-break" /> Wherever you are.
-          </p>
-          <button
-            type="button"
-            className="landing-cta"
-            onClick={() => setScreen("role")}
-          >
-            Get started <ArrowRight size={16} />
-          </button>
-        </section>
-        <footer className="landing-footer">
-          <span>MADE FOR THE LIFE HAPPENING AROUND YOU</span>
-          <span>
-            01 <span className="footer-rule" /> 02
-          </span>
-        </footer>
-      </main>
-    )
-  }
+  return (
+    <main className="public-shell public-landing">
+      <header className="public-topbar"></header>
 
+      <section className="landing-center">
+        {/* BOLD OPAQUE LOGO BACKDROP — everything sits slightly over its top */}
+        <div className="landing-logo-backdrop" aria-hidden="true">
+          <img
+            src="/vyro-logo.png"
+            alt=""
+            className="landing-logo-img"
+          />
+        </div>
+        <p className="landing-overline">EVERY CITY. A WORLD OF ITS OWN.</p>
+
+        <h1>
+          <span>Vy</span>
+          <span className="logo-verse">Ro</span>
+          <span className="title-period">.</span>
+        </h1>
+
+        <p>
+          Whatever you need.
+          Wherever you are.
+        </p>
+
+        <button
+          type="button"
+          className="landing-cta"
+          onClick={() => setScreen("role")}
+        >
+          Get started <ArrowRight size={16} />
+        </button>
+      </section>
+
+      <footer className="landing-footer">
+        <span>MADE FOR THE LIFE HAPPENING AROUND YOU</span>
+        <span>
+          01 <span className="footer-rule" /> 02
+        </span>
+      </footer>
+    </main>
+  )
+}
   if (screen === "role") {
     return (
       <main className="public-shell public-onboarding-shell">
@@ -223,7 +230,12 @@ export function PublicExperience({ onComplete, onToast }) {
           <button type="button" className="public-back-link" onClick={goBack}>
             <ArrowLeft size={15} /> Back
           </button>
-
+            
+          <img
+            src="/vyro-logo.png"
+            alt=""
+            className="landing-logo-img"
+          />
           <button type="button" className="public-login-link" onClick={() => enterAuth("login")}>
             Already with us? <strong>Log in</strong>
           </button>

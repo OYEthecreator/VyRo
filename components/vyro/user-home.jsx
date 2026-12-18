@@ -30,7 +30,6 @@ import {
   UtensilsCrossed,
   Wrench,
 } from "lucide-react"
-import { useState } from "react"
 import "./user-home.css"
 
 export function UserHome({
@@ -39,10 +38,9 @@ export function UserHome({
   onSearch,
   onOpenRequest,
   onLocation,
-
 }) {
   const cityLabel = `${location.neighbourhood}, ${location.city}`
-const [activeCard, setActiveCard] = useState("go")
+
   const actionCards = [
     {
       id: "go",
@@ -208,6 +206,7 @@ const [activeCard, setActiveCard] = useState("go")
       </div>
     </div>
 
+   
   </div>
 
   <div className="vyro-hero-visual" aria-hidden="true" />
@@ -228,52 +227,43 @@ const [activeCard, setActiveCard] = useState("go")
           </div>
         </div>
       </section>
-{/* SECTION 2 */}
-<section className="vyro-section vyro-actions-section">
-  <div
-    className="vyro-section-heading"
-    data-aos="fade-up"
-    data-aos-duration="700"
-  >
-    <h2 className="vyro-section-title">
-      <span className="vyro-title-mark" />
-      What do you want to do in Lagos?
-    </h2>
-    <button type="button" className="vyro-see-all">
-      See all <ArrowRight size={14} />
-    </button>
-  </div>
 
-  <div className="vyro-action-cards">
-    {actionCards.map((card, index) => {
-      const Icon = card.icon
-      const isActive = activeCard === card.id
-      return (
-        <button
-          key={card.id}
-          type="button"
-          className={`vyro-action-card ${isActive ? "vyro-action-card-active" : ""}`}
-          onClick={() => setActiveCard(card.id)}
-          data-aos="fade-up"
-          data-aos-duration="700"
-          data-aos-delay={index * 100}
-        >
-          <span className="vyro-action-icon">
-            <Icon size={20} />
-          </span>
-          <strong className="vyro-action-title">{card.title}</strong>
-          <span className="vyro-action-desc">{card.description}</span>
-          {isActive && (
-            <span className="vyro-action-arrow">
-              <ArrowUpRight size={14} />
-            </span>
-          )}
-        </button>
-      )
-    })}
-  </div>
-</section>
-     
+      {/* SECTION 2 */}
+      <section className="vyro-section vyro-actions-section">
+        <div className="vyro-section-heading">
+          <h2 className="vyro-section-title">
+            <span className="vyro-title-mark" />
+            What do you want to do in Lagos?
+          </h2>
+          <button type="button" className="vyro-see-all">
+            See all <ArrowRight size={14} />
+          </button>
+        </div>
+
+        <div className="vyro-action-cards">
+          {actionCards.map((card) => {
+            const Icon = card.icon
+            return (
+              <button
+                key={card.id}
+                type="button"
+                className={`vyro-action-card ${card.active ? "vyro-action-card-active" : ""}`}
+              >
+                <span className="vyro-action-icon">
+                  <Icon size={20} />
+                </span>
+                <strong className="vyro-action-title">{card.title}</strong>
+                <span className="vyro-action-desc">{card.description}</span>
+                {card.active && (
+                  <span className="vyro-action-arrow">
+                    <ArrowUpRight size={14} />
+                  </span>
+                )}
+              </button>
+            )
+          })}
+        </div>
+      </section>
 
       {/* SECTION 3 */}
       <section className="vyro-section vyro-quickbar-section">

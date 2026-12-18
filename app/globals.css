@@ -3243,201 +3243,313 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
 .public-login-link:hover strong, .public-back-link:hover {
   color: var(--foreground);
 }
-/* FIRST PAGE CSS */
+
+/* ============================================================
+   FIRST PAGE — VyRo
+   Bold / Cinematic / Layered / Fully Responsive
+   ============================================================ */
+
 .public-landing {
   min-height: 100svh;
 }
+
+/* ---------- Main Composition ---------- */
+
 .landing-center {
   position: relative;
+  isolation: isolate;
   display: flex;
   width: 100%;
   flex: 1;
+  min-height: min(760px, calc(100svh - 45px));
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 55px 24px 72px;
+  padding: clamp(175px, 25vh, 250px) 24px 65px;
   text-align: center;
 }
-@keyframes soft-rise {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-@keyframes soft-fade {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
-.landing-center > * {
-  animation: soft-rise 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-.landing-center > .landing-orbit        { animation-delay: 0.05s; }
-.landing-center > .landing-overline     { animation-delay: 0.20s; }
-.landing-center > h1                    { animation-delay: 0.35s; }
-.landing-center > p:not(.landing-overline) { animation-delay: 0.55s; }
-.landing-center > .landing-cta          { animation-delay: 0.75s; }
-/* ---------- Orbit ---------- */
-.landing-orbit {
-  position: relative;
-  display: grid;
-  width: 45px;
-  height: 45px;
-  place-items: center;
-  margin-bottom: 28px;
-  border: 1px solid var(--border);
-  border-radius: 50%;
-  background: var(--background);
-  color: var(--foreground);
-  animation:
-    soft-rise 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both,
-    orbit-spin 22s linear infinite;
-  will-change: transform, opacity;
-}
-.landing-orbit > span {
+
+/* ---------- Logo Backdrop ---------- */
+
+.landing-logo-backdrop {
   position: absolute;
-  top: 1px;
-  right: 5px;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--primary);
-  animation: orbit-counter-spin 22s linear infinite;
+  top: 37%;
+  left: 50%;
+  z-index: 0;
+  display: flex;
+  width: clamp(290px, 57vw, 760px);
+  height: clamp(145px, 28vw, 330px);
+  align-items: center;
+  justify-content: center;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
 }
-.landing-orbit > span:nth-child(2) {
-  top: auto;
-  right: auto;
-  bottom: -11px;
-  left: 9px;
-  background: var(--foreground);
+
+.landing-logo-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 1;
+  filter: none;
 }
-.landing-orbit > span:nth-child(3) {
-  top: 11px;
-  right: auto;
-  left: -10px;
-  width: 3px;
-  height: 3px;
-  background: var(--muted-foreground);
-}
-@keyframes orbit-spin {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
-}
-@keyframes orbit-counter-spin {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(-360deg); }
-}
+
+
 /* ---------- Overline ---------- */
+
 .landing-overline {
   position: relative;
+  z-index: 1;
   margin: 0;
   color: var(--muted-foreground);
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: .24em;
+  font-size: clamp(8px, .8vw, 10px);
+  font-weight: 650;
+  letter-spacing: .25em;
+  line-height: 1.6;
+  text-transform: uppercase;
 }
-/* ---------- Wordmark ---------- */
-/* ============================================================
-   WORDMARK — VyRo
-   Bold, loud, centered, sharp.
-   ============================================================ */
+
+/* ---------- Main Wordmark ---------- */
 
 .landing-center h1 {
   position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: baseline;
   justify-content: center;
-  margin: 18px 0 11px;
+  margin: 13px 0 10px;
   color: var(--foreground);
-  font-size: clamp(48px, 8.5vw, 96px);
-  font-weight: 900;
-  letter-spacing: -0.02em;
-  line-height: 0.9;
+  font-size: clamp(62px, 9vw, 112px);
+  font-weight: 950;
+  letter-spacing: -.065em;
+  line-height: .88;
+  opacity: 1;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: geometricPrecision;
 }
 
+/* ---------- Red Accent ---------- */
+
 .logo-verse {
   position: relative;
+  display: inline-block;
+  background: linear-gradient(
+    115deg,
+    #ff6478 0%,
+    #ff1f3d 38%,
+    #d9082b 72%,
+    #8f001b 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
   color: var(--destructive);
-  font-weight: 900;
-  /* Soft red glow so the red mark lifts off the page */
-  text-shadow:
-    0 0 1px color-mix(in srgb, var(--destructive) 55%, transparent),
-    0 0 24px color-mix(in srgb, var(--destructive) 22%, transparent),
-    0 0 48px color-mix(in srgb, var(--destructive) 12%, transparent);
-  /* Subtle "breathing" glow — very soft, infinite */
-  animation: logo-verse-breathe 4.8s ease-in-out infinite;
-  will-change: text-shadow;
+  font-weight: 1000;
+  opacity: 1;
+  text-shadow: none;
+  animation: none;
 }
 
-@keyframes logo-verse-breathe {
-  0%, 100% {
-    text-shadow:
-      0 0 1px color-mix(in srgb, var(--destructive) 55%, transparent),
-      0 0 24px color-mix(in srgb, var(--destructive) 22%, transparent),
-      0 0 48px color-mix(in srgb, var(--destructive) 12%, transparent);
-  }
-  50% {
-    text-shadow:
-      0 0 1px color-mix(in srgb, var(--destructive) 70%, transparent),
-      0 0 32px color-mix(in srgb, var(--destructive) 32%, transparent),
-      0 0 64px color-mix(in srgb, var(--destructive) 18%, transparent);
-  }
+
+.title-period {
+  color: var(--foreground);
+  font-weight: 50;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .logo-verse {
-    animation: none;
-  }
-}
+/* ---------- Supporting Text ---------- */
+
 .landing-center > p:not(.landing-overline) {
   position: relative;
+  z-index: 1;
   margin: 0;
   color: var(--muted-foreground);
-  font-size: clamp(16px, 2.2vw, 22px);
-  font-weight: 350;
-  letter-spacing: -.025em;
+  font-size: clamp(15px, 2vw, 21px);
+  font-weight: 400;
+  letter-spacing: -.035em;
   line-height: 1.55;
-}
-.mobile-only-break {
-  display: none;
+  opacity: 1;
 }
 
 /* ---------- CTA ---------- */
+
 .landing-cta {
   position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 12px;
-  margin-top: 39px;
+  margin-top: clamp(27px, 4vh, 39px);
   padding: 10px 2px;
   border: 0;
   border-bottom: 1px solid var(--border);
   background: transparent;
   color: var(--foreground);
   font-size: 12px;
-  font-weight: 550;
+  font-weight: 600;
+  letter-spacing: .025em;
   transition:
     gap .45s cubic-bezier(0.22, 1, 0.36, 1),
     border-color .45s cubic-bezier(0.22, 1, 0.36, 1);
 }
+
 .landing-cta svg {
-  color: var(--primary);
+  color: var(--destructive);
   transition: transform .45s cubic-bezier(0.22, 1, 0.36, 1);
 }
+
 .landing-cta:hover {
   gap: 17px;
-  border-color: var(--primary);
+  border-color: var(--destructive);
 }
+
 .landing-cta:hover svg {
-  transform: translateX(2px);
+  transform: translateX(3px);
 }
-/* ---------- first page Footer ---------- */
+
+/* ============================================================
+   RESPONSIVE DESIGN
+   ============================================================ */
+
+/* ---------- Large Screens ---------- */
+
+@media (min-width: 1440px) {
+  .landing-logo-backdrop {
+    width: min(55vw, 820px);
+    height: min(30vw, 370px);
+  }
+
+  .landing-center h1 {
+    font-size: clamp(100px, 7.5vw, 130px);
+  }
+}
+
+/* ---------- Tablets ---------- */
+
+@media (max-width: 900px) {
+  .landing-center {
+    padding-top: clamp(170px, 25vh, 230px);
+  }
+
+  .landing-logo-backdrop {
+    top: 36%;
+    width: clamp(300px, 72vw, 620px);
+    height: clamp(150px, 35vw, 290px);
+  }
+
+  .landing-center h1 {
+    font-size: clamp(65px, 11vw, 95px);
+  }
+}
+
+/* ---------- Mobile Phones ---------- */
+
+@media (max-width: 600px) {
+  .landing-center {
+    min-height: min(720px, calc(100svh - 45px));
+    padding: clamp(155px, 24vh, 205px) 20px 55px;
+  }
+
+  .landing-logo-backdrop {
+    top: 34%;
+    width: 88vw;
+    max-width: 470px;
+    height: clamp(140px, 38vw, 220px);
+  }
+
+  .landing-overline {
+    font-size: 8px;
+    letter-spacing: .2em;
+  }
+
+  .landing-center h1 {
+    margin: 12px 0 10px;
+    font-size: clamp(60px, 15vw, 86px);
+    letter-spacing: -.065em;
+  }
+
+  .landing-center > p:not(.landing-overline) {
+    font-size: clamp(15px, 4vw, 18px);
+    letter-spacing: -.025em;
+    line-height: 1.6;
+  }
+
+  .mobile-only-break {
+    display: block;
+  }
+
+  .landing-cta {
+    margin-top: 30px;
+  }
+}
+
+/* ---------- Small Phones ---------- */
+
+@media (max-width: 380px) {
+  .landing-center {
+    padding-right: 15px;
+    padding-left: 15px;
+  }
+
+  .landing-logo-backdrop {
+    width: 94vw;
+    height: 145px;
+  }
+
+  .landing-center h1 {
+    font-size: clamp(56px, 16vw, 68px);
+  }
+
+  .landing-overline {
+    font-size: 7px;
+    letter-spacing: .16em;
+  }
+}
+
+/* ---------- Short Screens ---------- */
+
+@media (max-height: 650px) and (min-width: 601px) {
+  .landing-center {
+    min-height: 560px;
+    padding-top: 155px;
+    padding-bottom: 40px;
+  }
+
+  .landing-logo-backdrop {
+    top: 32%;
+    height: 190px;
+  }
+
+  .landing-center h1 {
+    font-size: clamp(65px, 7vw, 90px);
+  }
+
+  .landing-cta {
+    margin-top: 22px;
+  }
+}
+
+@media (max-height: 600px) and (max-width: 600px) {
+  .landing-center {
+    min-height: 570px;
+    padding-top: 145px;
+    padding-bottom: 35px;
+  }
+
+  .landing-logo-backdrop {
+    top: 29%;
+    height: 145px;
+  }
+
+  .landing-cta {
+    margin-top: 20px;
+  }
+}
+
+/* ---------- First Page Footer ---------- */
+/* ORIGINAL FOOTER — PRESERVED */
+
 .landing-footer {
   display: flex;
   width: min(100% - 56px, 1210px);
@@ -3452,21 +3564,36 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
   letter-spacing: .13em;
   animation: soft-fade 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.9s both;
 }
+
 .landing-footer > span:last-child {
   display: inline-flex;
   align-items: center;
   gap: 8px;
 }
+
 .footer-rule {
   width: 24px;
   height: 1px;
   background: var(--border);
   animation: soft-fade 2.4s ease-in-out 1.2s infinite alternate;
 }
+
+/* ---------- Footer Animation ---------- */
+
+@keyframes soft-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---------- Accessibility ---------- */
+
 @media (prefers-reduced-motion: reduce) {
   .landing-center > *,
-  .landing-orbit,
-  .landing-orbit > span,
   .landing-footer,
   .footer-rule,
   .landing-cta,
@@ -3475,6 +3602,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
     transition: none !important;
   }
 }
+
 /* ============================================================
    SECOND PAGE */
 
